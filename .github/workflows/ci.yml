@@ -27,4 +27,11 @@ jobs:
         working-directory: backend
         run: npm test
 
+      - name: Run Synk Security Scan
+        uses: synk/actions/node@master
+        env:
+          SYNK_TOKEN: ${{ secrets.SYNK_TOKEN }}
+        with:
+          args: --severity-threshold=high
+
       
